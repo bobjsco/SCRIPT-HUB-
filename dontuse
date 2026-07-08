@@ -1,0 +1,183 @@
+-- Arc Hub
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local player = Players.LocalPlayer
+
+-- GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "ArcHub"
+gui.ResetOnSpawn = false
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 280, 0, 320)
+main.Position = UDim2.new(0.5, -140, 0.5, -160)
+main.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+main.Parent = gui
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 12)
+
+-- Top bar
+local topbar = Instance.new("Frame")
+topbar.Size = UDim2.new(1, 0, 0, 40)
+topbar.BackgroundColor3 = Color3.fromRGB(30, 30, 36)
+topbar.BorderSizePixel = 0
+topbar.Parent = main
+
+Instance.new("UICorner", topbar).CornerRadius = UDim.new(0, 12)
+local topFix = Instance.new("Frame")
+topFix.Size = UDim2.new(1, 0, 0, 12)
+topFix.Position = UDim2.new(0, 0, 1, -12)
+topFix.BackgroundColor3 = Color3.fromRGB(30, 30, 36)
+topFix.BorderSizePixel = 0
+topFix.Parent = topbar
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -40, 1, 0)
+title.BackgroundTransparency = 1
+title.Text = "  ARC HUB"
+title.TextColor3 = Color3.fromRGB(100, 160, 255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 16
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = topbar
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0, 30, 0, 30)
+closeBtn.Position = UDim2.new(1, -35, 0, 5)
+closeBtn.BackgroundTransparency = 1
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.fromRGB(180, 180, 180)
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 14
+closeBtn.Parent = topbar
+
+-- Scroll holder
+local scroll = Instance.new("ScrollingFrame")
+scroll.Size = UDim2.new(1, -20, 1, -55)
+scroll.Position = UDim2.new(0, 10, 0, 48)
+scroll.BackgroundTransparency = 1
+scroll.ScrollBarThickness = 4
+scroll.ScrollBarImageColor3 = Color3.fromRGB(100, 160, 255)
+scroll.BorderSizePixel = 0
+scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+scroll.Parent = main
+
+local listLayout = Instance.new("UIListLayout")
+listLayout.SortOrder = Enum.SortOrder.LayoutOrder
+listLayout.Padding = UDim.new(0, 6)
+listLayout.Parent = scroll
+
+-- Script data
+local scripts = {
+    {name = "Arc's Yield", desc = "Full command library", url = "https://raw.githubusercontent.com/bobjsco/arcs-yield-loadstringgg/main/arcs%20yield%20lodting", color = Color3.fromRGB(60, 120, 255)},
+    {name = "Glitched Parts Maker", desc = "Obby Creator glitched parts", url = "https://raw.githubusercontent.com/bobjsco/FIXED-GLITCHED-PARTS-MAKER-BY-ARC---BOB/main/glitched%20parts%20maker.lua", color = Color3.fromRGB(255, 100, 60)},
+    {name = "Hitbox Expander", desc = "Makes hitboxes bigger", url = "https://raw.githubusercontent.com/bobjsco/hitbox-thinbgy-/main/thingygygy.lua", color = Color3.fromRGB(255, 60, 100)},
+    {name = "Free Gamepasses", desc = "Unlock all gamepasses", url = "https://raw.githubusercontent.com/7yd7/FreeGamepass/main/Script.luau", color = Color3.fromRGB(60, 255, 120)},
+}
+
+for i, data in ipairs(scripts) do
+    local card = Instance.new("TextButton")
+    card.Size = UDim2.new(1, 0, 0, 52)
+    card.BackgroundColor3 = Color3.fromRGB(34, 34, 40)
+    card.BorderSizePixel = 0
+    card.Text = ""
+    card.LayoutOrder = i
+    card.AutoButtonColor = false
+    card.Parent = scroll
+
+    Instance.new("UICorner", card).CornerRadius = UDim.new(0, 8)
+
+    -- Accent line on left
+    local accent = Instance.new("Frame")
+    accent.Size = UDim2.new(0, 3, 1, -12)
+    accent.Position = UDim2.new(0, 8, 0, 6)
+    accent.BackgroundColor3 = data.color
+    accent.BorderSizePixel = 0
+    accent.Parent = card
+    Instance.new("UICorner", accent).CornerRadius = UDim.new(0, 2)
+
+    local nameLbl = Instance.new("TextLabel")
+    nameLbl.Size = UDim2.new(1, -30, 0, 22)
+    nameLbl.Position = UDim2.new(0, 20, 0, 4)
+    nameLbl.BackgroundTransparency = 1
+    nameLbl.Text = data.name
+    nameLbl.TextColor3 = Color3.fromRGB(240, 240, 240)
+    nameLbl.Font = Enum.Font.GothamBold
+    nameLbl.TextSize = 13
+    nameLbl.TextXAlignment = Enum.TextXAlignment.Left
+    nameLbl.Parent = card
+
+    local descLbl = Instance.new("TextLabel")
+    descLbl.Size = UDim2.new(1, -30, 0, 18)
+    descLbl.Position = UDim2.new(0, 20, 0, 26)
+    descLbl.BackgroundTransparency = 1
+    descLbl.Text = data.desc
+    descLbl.TextColor3 = Color3.fromRGB(120, 120, 130)
+    descLbl.Font = Enum.Font.Gotham
+    descLbl.TextSize = 11
+    descLbl.TextXAlignment = Enum.TextXAlignment.Left
+    descLbl.Parent = card
+
+    local statusLbl = Instance.new("TextLabel")
+    statusLbl.Size = UDim2.new(0, 50, 0, 20)
+    statusLbl.Position = UDim2.new(1, -55, 0.5, -10)
+    statusLbl.BackgroundTransparency = 1
+    statusLbl.Text = "EXECUTE"
+    statusLbl.TextColor3 = data.color
+    statusLbl.Font = Enum.Font.GothamBold
+    statusLbl.TextSize = 10
+    statusLbl.Parent = card
+
+    card.MouseButton1Click:Connect(function()
+        statusLbl.Text = "LOADING..."
+        statusLbl.TextColor3 = Color3.fromRGB(255, 255, 100)
+        task.spawn(function()
+            local success, err = pcall(function()
+                local code = game:HttpGet(data.url)
+                loadstring(code)()
+            end)
+            if success then
+                statusLbl.Text = "LOADED"
+                statusLbl.TextColor3 = Color3.fromRGB(80, 255, 80)
+                task.delay(2, function()
+                    statusLbl.Text = "EXECUTE"
+                    statusLbl.TextColor3 = data.color
+                end)
+            else
+                statusLbl.Text = "FAILED"
+                statusLbl.TextColor3 = Color3.fromRGB(255, 80, 80)
+                warn("Arc Hub - Failed to load " .. data.name .. ": " .. tostring(err))
+                task.delay(3, function()
+                    statusLbl.Text = "EXECUTE"
+                    statusLbl.TextColor3 = data.color
+                end)
+            end
+        end)
+    end)
+
+    card.MouseEnter:Connect(function()
+        card.BackgroundColor3 = Color3.fromRGB(44, 44, 52)
+    end)
+    card.MouseLeave:Connect(function()
+        card.BackgroundColor3 = Color3.fromRGB(34, 34, 40)
+    end)
+end
+
+-- Close
+closeBtn.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+-- Toggle with RightControl
+UserInputService.InputBegan:Connect(function(input, gpe)
+    if gpe then return end
+    if input.KeyCode == Enum.KeyCode.RightControl then
+        gui.Enabled = not gui.Enabled
+    end
+end)
