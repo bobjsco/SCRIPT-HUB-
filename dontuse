@@ -3,7 +3,6 @@ local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local player = Players.LocalPlayer
 
--- GUI
 local gui = Instance.new("ScreenGui")
 gui.Name = "ArcHub"
 gui.ResetOnSpawn = false
@@ -11,8 +10,8 @@ gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.Parent = player:WaitForChild("PlayerGui")
 
 local main = Instance.new("Frame")
-main.Size = UDim2.new(0, 280, 0, 320)
-main.Position = UDim2.new(0.5, -140, 0.5, -160)
+main.Size = UDim2.new(0, 280, 0, 370)
+main.Position = UDim2.new(0.5, -140, 0.5, -185)
 main.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
 main.BorderSizePixel = 0
 main.Active = true
@@ -21,7 +20,6 @@ main.Parent = gui
 
 Instance.new("UICorner", main).CornerRadius = UDim.new(0, 12)
 
--- Top bar
 local topbar = Instance.new("Frame")
 topbar.Size = UDim2.new(1, 0, 0, 40)
 topbar.BackgroundColor3 = Color3.fromRGB(30, 30, 36)
@@ -56,7 +54,6 @@ closeBtn.Font = Enum.Font.GothamBold
 closeBtn.TextSize = 14
 closeBtn.Parent = topbar
 
--- Scroll holder
 local scroll = Instance.new("ScrollingFrame")
 scroll.Size = UDim2.new(1, -20, 1, -55)
 scroll.Position = UDim2.new(0, 10, 0, 48)
@@ -73,12 +70,12 @@ listLayout.SortOrder = Enum.SortOrder.LayoutOrder
 listLayout.Padding = UDim.new(0, 6)
 listLayout.Parent = scroll
 
--- Script data
 local scripts = {
     {name = "Arc's Yield", desc = "Full command library", url = "https://raw.githubusercontent.com/bobjsco/arcs-yield-loadstringgg/main/arcs%20yield%20lodting", color = Color3.fromRGB(60, 120, 255)},
     {name = "Glitched Parts Maker", desc = "Obby Creator glitched parts", url = "https://raw.githubusercontent.com/bobjsco/FIXED-GLITCHED-PARTS-MAKER-BY-ARC---BOB/main/glitched%20parts%20maker.lua", color = Color3.fromRGB(255, 100, 60)},
     {name = "Hitbox Expander", desc = "Makes hitboxes bigger", url = "https://raw.githubusercontent.com/bobjsco/hitbox-thinbgy-/main/thingygygy.lua", color = Color3.fromRGB(255, 60, 100)},
     {name = "Free Gamepasses", desc = "Unlock all gamepasses", url = "https://raw.githubusercontent.com/7yd7/FreeGamepass/main/Script.luau", color = Color3.fromRGB(60, 255, 120)},
+    {name = "Desync Universal", desc = "Universal desync script", url = "https://rawscripts.net/raw/Universal-Script-desync-universal-223796", color = Color3.fromRGB(200, 100, 255)},
 }
 
 for i, data in ipairs(scripts) do
@@ -93,7 +90,6 @@ for i, data in ipairs(scripts) do
 
     Instance.new("UICorner", card).CornerRadius = UDim.new(0, 8)
 
-    -- Accent line on left
     local accent = Instance.new("Frame")
     accent.Size = UDim2.new(0, 3, 1, -12)
     accent.Position = UDim2.new(0, 8, 0, 6)
@@ -152,7 +148,7 @@ for i, data in ipairs(scripts) do
             else
                 statusLbl.Text = "FAILED"
                 statusLbl.TextColor3 = Color3.fromRGB(255, 80, 80)
-                warn("Arc Hub - Failed to load " .. data.name .. ": " .. tostring(err))
+                warn("Arc Hub - Failed: " .. tostring(err))
                 task.delay(3, function()
                     statusLbl.Text = "EXECUTE"
                     statusLbl.TextColor3 = data.color
@@ -169,12 +165,10 @@ for i, data in ipairs(scripts) do
     end)
 end
 
--- Close
 closeBtn.MouseButton1Click:Connect(function()
     gui:Destroy()
 end)
 
--- Toggle with RightControl
 UserInputService.InputBegan:Connect(function(input, gpe)
     if gpe then return end
     if input.KeyCode == Enum.KeyCode.RightControl then
